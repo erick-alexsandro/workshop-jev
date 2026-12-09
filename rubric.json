@@ -1,7 +1,7 @@
 {
   "_comment": "Rubrica de PARTIDA do workshop (v1, ancoras descritivas). Cada competencia e uma pergunta do tipo 'score'. As 6 ancoras correspondem, em ordem, aos niveis 0/40/80/120/160/200: o indice devolvido pelo Jev (0..5) e multiplicado por 40 para virar nota ENEM. ESTE E O ARQUIVO QUE VOCE EDITA na etapa 06 - nao mexa no pipeline.",
   "escala": 40,
-  "limiar_confianca": 0.6,
+  "limiar_confianca": 0.7,
   "_limiar_comment": "Decisoes com confidence abaixo deste valor iriam para revisao humana. 0.60 e um PALPITE inicial de propósito: na etapa 05 voce vai descobrir nos dados que ele nao discrimina.",
   "competencias": {
     "c1": {
@@ -30,14 +30,14 @@
     },
     "c3": {
       "nome": "Selecao e organizacao de argumentos",
-      "instructions": "Avalie como o texto seleciona, relaciona, organiza e interpreta informacoes, fatos, opinioes e argumentos em defesa de um ponto de vista, e se ha projeto de texto perceptivel.",
+      "instructions": "Conte os argumentos DESENVOLVIDOS (uma afirmacao seguida de justificativa ou evidencia; uma frase solta nao conta) e verifique se cada um traz evidencia concreta: dado numerico, fato historico, exemplo nomeado, caso citado. Escolha o nivel pelo numero de argumentos desenvolvidos e pela presenca de evidencia.",
       "criteria": [
-        "Informacoes, fatos e opinioes nao se relacionam ao tema, sem defesa de ponto de vista.",
-        "Informacoes e argumentos pouco relacionados ao tema, incoerentes e sem defesa clara de um ponto de vista.",
-        "Informacoes e argumentos limitados aos da proposta, pouco organizados, em defesa de um ponto de vista fragil.",
-        "Informacoes e argumentos relacionados ao tema, mas organizados de forma previsivel e pouco desenvolvidos, com projeto de texto incipiente.",
-        "Informacoes e argumentos organizados de forma consistente, com projeto de texto perceptivel e defesa clara de um ponto de vista.",
-        "Informacoes, fatos e argumentos selecionados e organizados de modo consistente e autoral, com projeto de texto estrategico em defesa de um ponto de vista."
+        "Nenhuma afirmacao ligada ao tema; o texto nao defende ponto de vista algum.",
+        "So afirmacoes soltas, nenhuma justificada; ou o ponto de vista muda ao longo do texto.",
+        "1 argumento desenvolvido, sem nenhuma evidencia concreta; o resto sao repeticoes da mesma ideia ou copias da coletanea.",
+        "2 argumentos desenvolvidos, nenhum com evidencia concreta (so raciocinio generico do tipo 'a sociedade precisa mudar').",
+        "2 ou mais argumentos desenvolvidos, ao menos 1 com evidencia concreta (dado, fato, exemplo nomeado), e ligados a uma tese unica.",
+        "3 ou mais argumentos desenvolvidos, a maioria com evidencia concreta, encadeados em progressao (cada paragrafo avanca sobre o anterior em vez de repetir)."
       ]
     },
     "c4": {
