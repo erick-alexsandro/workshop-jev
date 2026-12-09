@@ -125,6 +125,15 @@ def main():
     if not regs:
         sys.exit("cache vazio")
 
+    provedores = {(r.get("modelo"), r.get("endpoint")) for r in regs if r.get("modelo") or r.get("endpoint")}
+    if len(provedores) > 1:
+        detalhe = "\n".join(f"  {m} @ {e}" for m, e in sorted(provedores))
+        sys.exit(
+            "cache contem resultados de mais de um provedor (modelo/endpoint):\n"
+            f"{detalhe}\n"
+            "Nao misture provedores na mesma comparacao. Limpe o cache e reavalie com um unico provedor."
+        )
+
     # O cache e cumulativo e sobrevive a troca de amostra. Sem este filtro, uma
     # nova rodada de rubrica misturaria coortes diferentes no mesmo QWK.
     amostra = Path(a.sample)

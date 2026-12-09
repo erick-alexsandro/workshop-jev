@@ -23,8 +23,8 @@ from pathlib import Path
 RAIZ = Path(__file__).parent
 # Endpoint de avaliacao do gateway. NAO e /v1/chat/completions: aquele recusa
 # o Jev com "is an evaluation model, not a language model".
-ENDPOINT = "https://ai-gateway.vercel.sh/v1/evaluate"
-MODELO = "typesafe-ai/jev"
+ENDPOINT = os.environ.get("JEV_ENDPOINT", "https://api.codiv.ai/v1/systemone")
+MODELO = os.environ.get("JEV_MODEL", "openjev-latest")
 
 
 def carregar_chave():
@@ -104,7 +104,7 @@ def montar_corpo(texto, titulo, perguntas):
     }
 
 
-def chamar(corpo, chave, timeout=120, tentativas=5):
+def chamar(corpo, chave, timeout=180, tentativas=5):
     """POST no endpoint de avaliacao, com backoff em 429 e 5xx.
 
     O provedor upstream devolve 429 sob carga; sem backoff uma varredura de 100
@@ -266,7 +266,9 @@ def main():
                 "gold_competencias": r["gold_competencias"],
                 "gold_total": r["gold_total"],
                 "jev": notas,
-                "modelo": resposta.get("model"),
+                "modelo": MODELO,
+                "endpoint": ENDPOINT,
+                "resposta_modelo": resposta.get("model"),
                 "usage": resposta.get("usage"),
                 "segundos": round(dt, 2),
             }
